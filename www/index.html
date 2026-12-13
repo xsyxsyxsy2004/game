@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>霜原信使 · SnowRunner 暖冬小镇</title>
+  <link rel="stylesheet" href="./styles.css?v=20261213" />
+</head>
+<body>
+  <div id="game-root" class="coc-root">
+    <!-- 全屏 2.5D 卡通童话暖冬小镇画布 -->
+    <canvas id="town-canvas"></canvas>
+
+    <!-- 左上角：信使等级 & 施工队列（仿图1《部落冲突》左上） -->
+    <div class="hud-left-top">
+      <div class="coc-badge-level">
+        <div class="lv-star" id="hud-lh-lv">1</div>
+        <div class="lv-bar-wrap">
+          <div class="lv-title">白松湾 · 07号信使</div>
+          <div class="lv-sub" id="hud-warmth">主灯塔 Lv.1 · 小镇暖度 120</div>
+        </div>
+      </div>
+      <div class="coc-builder-pill" id="hud-builders">
+        <span class="b-icon">⚒</span>
+        <span id="hud-builder-text">施工中 0 / 12</span>
+      </div>
+    </div>
+
+    <!-- 右侧资源栏（按要求：屏幕右边显示今日步数、暖光火种、极光星尘；点击今日步数可看每日统计） -->
+    <div class="hud-right-res">
+      <div class="res-bar-card steps clickable" id="btn-open-stats" title="点击查看每日步数统计">
+        <div class="res-bar-label">今日步数 · 统计 📊</div>
+        <div class="res-bar-track">
+          <div class="res-bar-fill fill-steps" id="bar-steps" style="width: 15%;"></div>
+          <span class="res-bar-val" id="val-steps">0 步</span>
+        </div>
+        <div class="res-icon-circle icon-steps">👣</div>
+      </div>
+
+      <div class="res-bar-card ember">
+        <div class="res-bar-label">暖光火种（升级）</div>
+        <div class="res-bar-track">
+          <div class="res-bar-fill fill-ember" id="bar-ember" style="width: 45%;"></div>
+          <span class="res-bar-val" id="val-ember">260</span>
+        </div>
+        <div class="res-icon-circle icon-ember">🔥</div>
+      </div>
+
+      <div class="res-bar-card stardust">
+        <div class="res-bar-label">极光星尘（2倍速）</div>
+        <div class="res-bar-track">
+          <div class="res-bar-fill fill-stardust" id="bar-stardust" style="width: 40%;"></div>
+          <span class="res-bar-val" id="val-stardust">8</span>
+        </div>
+        <div class="res-icon-circle icon-stardust">✦</div>
+      </div>
+
+      <button class="stats-entry-btn" id="btn-open-stats-pill">📊 每日步数统计</button>
+    </div>
+
+    <!-- 左下角大按钮（仿图1“进攻！”按钮：出发送信进入20/30/60min运动模式） -->
+    <div class="hud-left-bottom">
+      <button class="coc-big-btn btn-depart" id="btn-open-depart">
+        <span class="big-emoji">📯</span>
+        <span class="big-text">出发送信!</span>
+        <span class="big-sub">20/30/60分</span>
+      </button>
+    </div>
+
+    <!-- 移动建筑 / 种植树木 轻量顶部提示 -->
+    <div class="placement-bar hidden" id="placement-bar">
+      <span id="placement-hint">直接拖动建筑或树木到绿色空地，点击模型上方 ✓ 确认</span>
+    </div>
+
+    <!-- 紧贴树木/建筑模型上方的悬浮 ✓ 确认 / ✕ 取消 按钮（仿部落冲突） -->
+    <div class="floating-place-ctrl hidden" id="floating-place-ctrl">
+      <button class="fp-btn fp-ok" id="btn-place-confirm" title="确认放置">✓ 确定</button>
+      <button class="fp-btn fp-cancel" id="btn-place-cancel" title="取消">✕ 取消</button>
+    </div>
+
+    <!-- 右下角控制、商城与邮局任务按钮（仿图1右下“商店”与设置） -->
+    <div class="hud-right-bottom">
+      <div class="zoom-col">
+        <button class="coc-mini-btn" id="btn-zoom-in" title="放大地图">＋</button>
+        <button class="coc-mini-btn" id="btn-zoom-out" title="缩小地图">－</button>
+        <button class="coc-mini-btn" id="btn-reset-cam" title="居中主灯塔">⌂</button>
+      </div>
+      <div class="right-big-row">
+        <button class="coc-big-btn btn-shop" id="btn-open-shop">
+          <span class="big-emoji">🌲</span>
+          <span class="big-text">步数商城</span>
+          <span class="big-sub">兑换树木</span>
+        </button>
+        <button class="coc-big-btn btn-quest" id="btn-open-post">
+          <span class="big-emoji">✉</span>
+          <span class="big-text">雪松邮局</span>
+          <span class="big-sub">任务大厅</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- 选中建筑 / 树木障碍 底部卡通详情卡片 -->
+    <div class="coc-sheet hidden" id="building-sheet">
+      <div class="sheet-head">
+        <div>
+          <div class="sheet-title" id="bs-title">白松湾主灯塔（1号灯塔） Lv.1</div>
+          <div class="sheet-desc" id="bs-desc">小镇核心灯塔</div>
+        </div>
+        <button class="sheet-close" id="btn-close-bs">✕</button>
+      </div>
+      <div class="sheet-stats" id="bs-stats"></div>
+      <div class="sheet-btns">
+        <button class="fairy-btn amber" id="btn-bs-upgrade">消耗 100 火种升级（24小时）</button>
+        <button class="fairy-btn aurora hidden" id="btn-bs-boost">✦ 消耗 1 星尘 · 2倍速加速</button>
+        <button class="fairy-btn sky hidden" id="btn-bs-finish-test">🧪 立即完工(测试新外形)</button>
+        <button class="fairy-btn sky hidden" id="btn-bs-collect">🔥 收取火种</button>
+        <button class="fairy-btn sky hidden" id="btn-bs-post">✉ 打开邮局任务</button>
+        <button class="fairy-btn mint hidden" id="btn-bs-move">✋ 移动位置</button>
+        <button class="fairy-btn danger hidden" id="btn-bs-clear">🔥 消耗火种清除</button>
+      </div>
+    </div>
+
+    <!-- 弹窗 0.5：每日步数记录与统计 -->
+    <div class="modal-mask hidden" id="modal-stats">
+      <div class="fairy-modal">
+        <div class="modal-head">
+          <div>
+            <div class="modal-title">📊 每日步数记录与统计</div>
+            <div class="modal-sub">自动按天归档步数、里程与室内/室外运动记录</div>
+          </div>
+          <button class="sheet-close" id="btn-close-stats">✕</button>
+        </div>
+        <div class="stats-kpi-grid">
+          <div class="kpi-box"><b id="st-today">0</b><span>今日步数</span></div>
+          <div class="kpi-box"><b id="st-7d-sum">0</b><span>近7天累计</span></div>
+          <div class="kpi-box"><b id="st-7d-avg">0</b><span>7天日均</span></div>
+          <div class="kpi-box"><b id="st-total-km">0.00 km</b><span>历史总里程</span></div>
+        </div>
+        <div class="cfg-section-label">近 7 天步数趋势</div>
+        <div class="chart-7d" id="chart-7d"></div>
+        <div class="cfg-section-label">每日详细记录</div>
+        <div class="daily-log-list" id="daily-log-list"></div>
+        <div class="stats-footer">
+          <button class="fairy-btn sky" id="btn-reset-today">归零今日测试步数（从0开始实测）</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 弹窗 0：步数商城（1000 / 3000 / 5000 / 10000 步兑换童话树木） -->
+    <div class="modal-mask hidden" id="modal-shop">
+      <div class="fairy-modal">
+        <div class="modal-head">
+          <div>
+            <div class="modal-title">🌲 霜原步数商城</div>
+            <div class="modal-sub" id="shop-step-balance">当前可用步数：1,200 步（兑换后可自由种植并移动位置）</div>
+          </div>
+          <button class="sheet-close" id="btn-close-shop">✕</button>
+        </div>
+        <div class="shop-grid" id="shop-grid"></div>
+      </div>
+    </div>
+
+    <!-- 弹窗 1：雪松邮局任务大厅 -->
+    <div class="modal-mask hidden" id="modal-post">
+      <div class="fairy-modal">
+        <div class="modal-head">
+          <div>
+            <div class="modal-title">✉ 雪松邮局 · 信使任务板</div>
+            <div class="modal-sub">完成送信与步行任务，领取暖光火种与极光星尘</div>
+          </div>
+          <button class="sheet-close" id="btn-close-post">✕</button>
+        </div>
+        <div class="quest-list" id="quest-list"></div>
+      </div>
+    </div>
+
+    <!-- 弹窗 2：出发送信配置（20 / 30 / 60 min + 1 min快速试玩 + 雪怪模式） -->
+    <div class="modal-mask hidden" id="modal-depart">
+      <div class="fairy-modal">
+        <div class="modal-head">
+          <div>
+            <div class="modal-title">📯 准备出发送信</div>
+            <div class="modal-sub">支持后台播放网易云/QQ音乐（安卓App内自动压低音量再恢复）</div>
+          </div>
+          <button class="sheet-close" id="btn-close-depart">✕</button>
+        </div>
+
+        <div class="cfg-section-label">选择广播剧章节</div>
+        <div class="ep-pills" id="depart-ep-list"></div>
+
+        <div class="cfg-section-label">选择运动游戏时长（卡通童话听觉旅程）</div>
+        <div class="dur-grid" id="depart-dur-grid">
+          <button class="dur-card active" data-sec="1200">
+            <b>20 分钟</b><span>暖冬轻跑 / 散步</span>
+          </button>
+          <button class="dur-card" data-sec="1800">
+            <b>30 分钟</b><span>标准巡游模式</span>
+          </button>
+          <button class="dur-card" data-sec="3600">
+            <b>60 分钟</b><span>深度耐力远征</span>
+          </button>
+          <button class="dur-card demo" data-sec="60">
+            <b>1 分钟演示</b><span>快速体验全剧情</span>
+          </button>
+        </div>
+
+        <div class="cfg-section-label">选择运动场景（自动启动对应步数与里程计数器）</div>
+        <div class="env-grid" id="depart-env-grid">
+          <button class="env-card active" data-env="indoor">
+            <span class="env-ico">🏠</span>
+            <div>
+              <b>室内运动</b>
+              <span>启动室内加速度计步器（原地踏步/跑步机/室内走，无需GPS）</span>
+            </div>
+          </button>
+          <button class="env-card" data-env="outdoor">
+            <span class="env-ico">🌲</span>
+            <div>
+              <b>室外运动</b>
+              <span>直接启动户外 GPS 里程 + 融合计步器（实时记录真实路程）</span>
+            </div>
+          </button>
+        </div>
+
+        <label class="fairy-toggle">
+          <div>
+            <b>雪怪追逐模式（小雪短波预警）</b>
+            <span>途中随机触发加速摆脱雪怪赢极光星尘；未加速由暖光信号弹安全引开，零惩罚。</span>
+          </div>
+          <input type="checkbox" id="chk-yeti" checked />
+        </label>
+
+        <label class="fairy-toggle">
+          <div>
+            <b>开启兜底北境风雪底噪</b>
+            <span>后台已开网易云/QQ音乐建议关闭；未开外部音乐时打开。</span>
+          </div>
+          <input type="checkbox" id="chk-amb" checked />
+        </label>
+
+        <div class="safety-line">
+          安全提示：本应用为日常步行与舒缓互动（非医疗产品）。请注意路面交通、保留环境音可听度、量力而行。
+        </div>
+        <button class="fairy-btn amber full" id="btn-go-run">戴上耳机，立即出发！</button>
+      </div>
+    </div>
+
+    <!-- 全屏运动游戏层（卡通童话风 + 纯黑防误触口袋屏） -->
+    <div class="run-layer hidden" id="run-layer">
+      <div class="run-fairy" id="run-fairy">
+        <div class="run-header">
+          <span class="run-chip" id="run-audio-chip">外部音乐伴随 · 自主计步中</span>
+          <h2 id="run-title">第 1 集 · 熄灭的 3 号灯塔</h2>
+        </div>
+
+        <div class="run-stage-card" id="run-stage-card">
+          <div class="run-courier-anim">
+            <img src="./assets/sprites/courier_npc.png" id="run-courier-img" alt="霜原信使" />
+            <div class="run-speech" id="run-speech">这雪真大呀，咱们稳稳往前走！</div>
+          </div>
+          <div class="run-digits" id="run-elapsed">00:00</div>
+          <div class="run-target" id="run-target">目标 20:00</div>
+          <div class="run-prog"><div class="run-prog-fill" id="run-prog-fill"></div></div>
+
+          <div class="run-metrics">
+            <div class="rm-box"><b id="rm-steps">0</b><span>自主步数</span></div>
+            <div class="rm-box"><b id="rm-spm">0</b><span>步频/分</span></div>
+            <div class="rm-box"><b id="rm-km">0.00</b><span>里程 km</span></div>
+            <div class="rm-box"><b id="rm-loot">+0 / +0</b><span>火种/星尘</span></div>
+          </div>
+        </div>
+
+        <div class="run-sub-card" id="run-sub-card">
+          <div class="row-between">
+            <b class="sub-speaker" id="sub-role">白松湾总台</b>
+            <span class="sub-tag" id="sub-label">电波连接中</span>
+          </div>
+          <div class="sub-text" id="sub-text">后台可正常播放你的歌单，林岚、老陈和小雪将在剧情节点自动发声。</div>
+          <button class="fairy-btn yeti full hidden" id="btn-yeti-sprint">加速摆脱雪怪！（电脑/室内可点此模拟提速）</button>
+        </div>
+
+        <div class="run-btn-row">
+          <button class="fairy-btn sky" id="btn-pocket-on">纯黑口袋屏</button>
+          <button class="fairy-btn sky" id="btn-run-pause">暂停</button>
+          <button class="fairy-btn sky" id="btn-sim-step">+30 模拟步</button>
+        </div>
+        <button class="btn-end-link" id="btn-run-finish">结束本次行程并带回暖光火种</button>
+      </div>
+
+      <!-- OLED 纯黑防误触口袋屏 -->
+      <div class="run-pocket hidden" id="run-pocket">
+        <div class="p-hint">OLED 纯黑省电防误触模式 · 屏幕常亮保活</div>
+        <div class="p-time" id="p-time">00:00</div>
+        <div class="p-sub" id="p-sub">自主计步监测中</div>
+        <div class="p-bar"><div class="p-bar-fill" id="p-bar-fill"></div></div>
+        <div class="p-slider-box">
+          <div class="p-hint">向右滑到底解锁操作 ››</div>
+          <input type="range" id="p-slider" min="0" max="100" value="0" />
+        </div>
+      </div>
+    </div>
+
+    <!-- 行程结算弹窗 -->
+    <div class="modal-mask hidden" id="modal-summary">
+      <div class="fairy-modal center">
+        <div class="modal-title">🎉 送信归来！</div>
+        <div class="modal-sub" id="sum-ep">第 1 集 · 熄灭的 3 号灯塔</div>
+        <div class="sum-stats">
+          <div class="ss-item"><b class="c-amber" id="sum-ember">+100</b><span>暖光火种</span></div>
+          <div class="ss-item"><b class="c-aurora" id="sum-stardust">+5</b><span>极光星尘</span></div>
+          <div class="ss-item"><b id="sum-steps">0 步</b><span>本次步数</span></div>
+          <div class="ss-item"><b id="sum-km">0.00 km</b><span>同步至步数风车</span></div>
+        </div>
+        <button class="fairy-btn amber full" id="btn-sum-ok">回到暖冬小镇建设白松湾</button>
+      </div>
+    </div>
+
+    <div class="toast hidden" id="toast"></div>
+  </div>
+
+  <script src="./app.js?v=20261213"></script>
+</body>
+</html>

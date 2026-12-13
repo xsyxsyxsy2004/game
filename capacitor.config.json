@@ -1,0 +1,10 @@
+{
+  "appId": "com.neurothaw.snowrunner",
+  "appName": "霜原信使",
+  "webDir": "www",
+  "bundledWebRuntime": false,
+  "android": {
+    "allowMixedContent": true,
+    "backgroundColor": "#142742"
+  }
+}

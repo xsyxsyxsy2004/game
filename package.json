@@ -1,0 +1,16 @@
+{
+  "name": "snowrunner-android",
+  "version": "1.0.0",
+  "description": "霜原信使 · SnowRunner 卡通童话暖冬小镇与听觉运动 Android Capacitor App",
+  "scripts": {
+    "cap:sync": "npx cap sync android",
+    "cap:open": "npx cap open android"
+  },
+  "dependencies": {
+    "@capacitor/core": "^6.1.2"
+  },
+  "devDependencies": {
+    "@capacitor/android": "^6.1.2",
+    "@capacitor/cli": "^6.1.2"
+  }
+}
