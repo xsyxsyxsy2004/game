@@ -196,41 +196,43 @@
     {
       id: 'ep01',
       title: '第 1 集 · 熄灭的 3 号灯塔',
-      ambient: './assets/audio/ambient/amb_wind_light.mp3',
+      ambient: './assets/audio/ambience/amb_snow_wind.mp3',
       clips: [
         { p: 0.02, role: '林岚', tag: '出发启程', text: '07号信使，这里是白松湾总台。3号小灯塔刚刚断联，戴好耳机，顺着雪原小道慢慢热身吧。', file: './assets/audio/ep01/ep01_01_open.mp3' },
-        { p: 0.16, role: '老陈', tag: '邮局叮嘱', text: '邮包里多塞了两块热姜糖。别急着冲，脚步稳下来，步数风车才会转得最舒服。', file: './assets/audio/ep01/ep01_02_chen.mp3' },
-        { p: 0.34, role: '林岚', tag: '雪原风景', text: '风雪把松树压出了白绒帽，听见自己的呼吸和脚步了吗？保持这个节奏就刚刚好。', file: './assets/audio/ep01/ep01_03_mid.mp3' },
-        { p: 0.52, role: '小雪', tag: '雪怪预警', yeti: true, text: '滴滴——短波插播！前方雪坡有毛茸茸的雪怪脚印靠近，可以稍微加快步频甩开它哦！', file: './assets/audio/ep01/ep01_04_yeti_warn.mp3' },
-        { p: 0.64, role: '小雪', tag: '甩开雪怪', yetiSuccess: true, text: '太棒啦！雪怪被甩在雪雾后面了，给你记上 2 颗亮闪闪的极光星尘！', file: './assets/audio/ep01/ep01_05_yeti_win.mp3' },
-        { p: 0.64, role: '林岚', tag: '暖光护航', yetiFallback: true, text: '没关系，我已经发射暖光信号弹把雪怪引开了，零惩罚，你按自己舒服的步速继续走就好。', file: './assets/audio/ep01/ep01_06_yeti_safe.mp3' },
-        { p: 0.88, role: '林岚', tag: '灯塔重燃', text: '3号灯塔的暖黄灯光重新亮起来了！放慢脚步调整呼吸，带着暖光火种回白松湾吧。', file: './assets/audio/ep01/ep01_07_end.mp3' },
+        { p: 0.20, role: '老陈', tag: '邮局叮嘱', text: '邮包里多塞了两块热姜糖。别急着冲，脚步稳下来，步数风车才会转得最舒服。', file: './assets/audio/ep01/ep01_02_pickup.mp3' },
+        { p: 0.44, role: '小雪', tag: '雪怪预警', yeti: true, text: '滴滴——短波插播！前方雪坡有毛茸茸的雪怪脚印靠近，可以稍微加快步频甩开它哦！', file: './assets/audio/ep01/ep01_03_yeti_alert.mp3' },
+        { p: 0.56, role: '小雪', tag: '雪原追逐', text: '稳住呼吸和节奏，风雪把松树压出了白绒帽，你离 3 号灯塔越来越近啦！', file: './assets/audio/ep01/ep01_04_yeti_mid.mp3' },
+        { p: 0.64, role: '小雪', tag: '甩开雪怪', yetiSuccess: true, text: '太棒啦！雪怪被甩在雪雾后面了，给你记上 2 颗亮闪闪的极光星尘！', file: './assets/audio/ep01/ep01_05_yeti_safe.mp3' },
+        { p: 0.64, role: '林岚', tag: '暖光护航', yetiFallback: true, text: '没关系，我已经发射暖光信号弹把雪怪引开了，零惩罚，你按自己舒服的步速继续走就好。', file: './assets/audio/ep01/ep01_05_yeti_flare.mp3' },
+        { p: 0.88, role: '林岚', tag: '灯塔重燃', text: '3号灯塔的暖黄灯光重新亮起来了！放慢脚步调整呼吸，带着暖光火种回白松湾吧。', file: './assets/audio/ep01/ep01_06_climax_end.mp3' },
       ],
     },
     {
       id: 'ep02',
       title: '第 2 集 · 雪松林里的旧邮筒',
-      ambient: './assets/audio/ambient/amb_snow_step.mp3',
+      ambient: './assets/audio/ambience/amb_fireplace_tea.mp3',
       clips: [
         { p: 0.02, role: '老陈', tag: '雪松古道', text: '今天咱们去西边雪松林找那个老邮筒，里面躺着去年冬天还没寄出的明信片。', file: './assets/audio/ep02/ep02_01_open.mp3' },
-        { p: 0.22, role: '小雪', tag: '电台杂音', text: '林间风声有点大，我把极光温室的星光频道调亮了一格，陪你一起穿过松林。', file: './assets/audio/ep02/ep02_02_mid1.mp3' },
-        { p: 0.48, role: '小雪', tag: '雪怪预警', yeti: true, text: '注意！雪松林拐角处有雪怪在滚大雪球，试试提速 15 秒冲过林间空地吧！', file: './assets/audio/ep02/ep02_04_yeti_warn.mp3' },
-        { p: 0.60, role: '小雪', tag: '甩开雪怪', yetiSuccess: true, text: '漂亮！大雪球扑了个空，极光星尘已装进你的邮包！', file: './assets/audio/ep02/ep02_05_yeti_win.mp3' },
-        { p: 0.60, role: '林岚', tag: '暖光护航', yetiFallback: true, text: '暖光信号弹已经照亮林间小路，雪怪绕道走啦，稳步向前就好。', file: './assets/audio/ep02/ep02_06_yeti_safe.mp3' },
-        { p: 0.88, role: '老陈', tag: '满载而归', text: '明信片都安全收进邮包了，茶屋的炭火正旺着，慢走几步准备回家吧。', file: './assets/audio/ep02/ep02_07_end.mp3' },
+        { p: 0.22, role: '小雪', tag: '拾取物资', text: '林间风声有点大，我把极光温室的星光频道调亮了一格，陪你一起穿过松林。', file: './assets/audio/ep02/ep02_02_pickup.mp3' },
+        { p: 0.46, role: '小雪', tag: '雪怪预警', yeti: true, text: '注意！雪松林拐角处有雪怪在滚大雪球，试试提速 15 秒冲过林间空地吧！', file: './assets/audio/ep02/ep02_03_yeti_alert.mp3' },
+        { p: 0.56, role: '小雪', tag: '松林穿梭', text: '脚步很稳哦，穿过这片白松林就能看见老邮筒啦！', file: './assets/audio/ep02/ep02_04_yeti_mid.mp3' },
+        { p: 0.62, role: '小雪', tag: '甩开雪怪', yetiSuccess: true, text: '漂亮！大雪球扑了个空，极光星尘已装进你的邮包！', file: './assets/audio/ep02/ep02_05_yeti_safe.mp3' },
+        { p: 0.62, role: '林岚', tag: '暖光护航', yetiFallback: true, text: '暖光信号弹已经照亮林间小路，雪怪绕道走啦，稳步向前就好。', file: './assets/audio/ep02/ep02_05_yeti_flare.mp3' },
+        { p: 0.88, role: '老陈', tag: '满载而归', text: '明信片都安全收进邮包了，茶屋的炭火正旺着，慢走几步准备回家吧。', file: './assets/audio/ep02/ep02_06_climax_end.mp3' },
       ],
     },
     {
       id: 'ep03',
       title: '第 3 集 · 极光下的冰湖回响',
-      ambient: './assets/audio/ambient/amb_aurora_night.mp3',
+      ambient: './assets/audio/ambience/amb_bay_aurora.mp3',
       clips: [
         { p: 0.02, role: '林岚', tag: '极光启程', text: '今晚白松湾上空飘起了翡翠色极光，我们沿着冰湖栈道来一场轻松的夜巡。', file: './assets/audio/ep03/ep03_01_open.mp3' },
-        { p: 0.25, role: '小雪', tag: '星尘共鸣', text: '冰面把极光倒映得像两条银河，每一步都在给小镇积攒暖光火种哦。', file: './assets/audio/ep03/ep03_02_mid1.mp3' },
-        { p: 0.50, role: '小雪', tag: '雪怪预警', yeti: true, text: '冰湖对岸有雪怪踩着滑冰鞋追过来啦！快迈开轻快步伐把它甩开吧！', file: './assets/audio/ep03/ep03_04_yeti_warn.mp3' },
-        { p: 0.62, role: '小雪', tag: '甩开雪怪', yetiSuccess: true, text: '呼——完美甩开！冰湖极光送你 2 颗极光星尘作为奖励！', file: './assets/audio/ep03/ep03_05_yeti_win.mp3' },
-        { p: 0.62, role: '林岚', tag: '暖光护航', yetiFallback: true, text: '别紧张，暖光灯塔的光束把雪怪吸引去玩雪球了，我们悠闲走完最后一段。', file: './assets/audio/ep03/ep03_06_yeti_safe.mp3' },
-        { p: 0.88, role: '林岚', tag: '极光归途', text: '极光正在主灯塔顶上盘旋，辛苦啦 07 号信使，欢迎回到温暖的白松湾。', file: './assets/audio/ep03/ep03_07_end.mp3' },
+        { p: 0.24, role: '小雪', tag: '星尘共鸣', text: '冰面把极光倒映得像两条银河，每一步都在给小镇积攒暖光火种哦。', file: './assets/audio/ep03/ep03_02_pickup.mp3' },
+        { p: 0.48, role: '小雪', tag: '雪怪预警', yeti: true, text: '冰湖对岸有雪怪踩着滑冰鞋追过来啦！快迈开轻快步伐把它甩开吧！', file: './assets/audio/ep03/ep03_03_yeti_alert.mp3' },
+        { p: 0.58, role: '小雪', tag: '极光巡游', text: '极光在头顶舞动，保持轻快的步伐穿过冰湖栈道！', file: './assets/audio/ep03/ep03_04_yeti_mid.mp3' },
+        { p: 0.64, role: '小雪', tag: '甩开雪怪', yetiSuccess: true, text: '呼——完美甩开！冰湖极光送你 2 颗极光星尘作为奖励！', file: './assets/audio/ep03/ep03_05_yeti_safe.mp3' },
+        { p: 0.64, role: '林岚', tag: '暖光护航', yetiFallback: true, text: '别紧张，暖光灯塔的光束把雪怪吸引去玩雪球了，我们悠闲走完最后一段。', file: './assets/audio/ep03/ep03_05_yeti_flare.mp3' },
+        { p: 0.88, role: '林岚', tag: '极光归途', text: '极光正在主灯塔顶上盘旋，辛苦啦 07 号信使，欢迎回到温暖的白松湾。', file: './assets/audio/ep03/ep03_06_climax_end.mp3' },
       ],
     },
   ];
@@ -350,11 +352,17 @@
     } catch (_) {}
   }
 
+  const SFX_MAP = {
+    ui_tap: './assets/sfx/sfx_build_place.mp3',
+    ui_collect: './assets/sfx/sfx_collect_ember.mp3',
+    town_upgrade: './assets/sfx/sfx_upgrade_done.mp3',
+  };
   const sfxCache = {};
   function playSfx(name) {
     try {
+      const src = SFX_MAP[name] || `./assets/sfx/${name}.mp3`;
       if (!sfxCache[name]) {
-        sfxCache[name] = new Audio(`./assets/audio/sfx/${name}.mp3`);
+        sfxCache[name] = new Audio(src);
       }
       const a = sfxCache[name];
       a.currentTime = 0;
