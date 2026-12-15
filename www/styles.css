@@ -411,3 +411,11 @@ html, body {
   transition: transform 0.12s;
 }
 .stats-entry-btn:active { transform: scale(0.95); }
+
+
+/* === V1.3 新增：45分钟网格、逐集锁定样式、结算解围提示 === */
+.dur-card.full-span { grid-column: 1 / -1; text-align: center; }
+.ep-pill.locked {
+  opacity: 0.56; background: #EFE6D6; border-style: dashed; color: #7C664F; cursor: not-allowed;
+}
+.ep-pill.done::after { content: " ✓"; color: #1D8C54; font-weight: 900; }

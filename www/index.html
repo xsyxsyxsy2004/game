@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>霜原信使 · SnowRunner 暖冬小镇</title>
-  <link rel="stylesheet" href="./styles.css?v=20261213" />
+  <link rel="stylesheet" href="./styles.css?v=20261215" />
 </head>
 <body>
   <div id="game-root" class="coc-root">
@@ -17,12 +17,12 @@
         <div class="lv-star" id="hud-lh-lv">1</div>
         <div class="lv-bar-wrap">
           <div class="lv-title">白松湾 · 07号信使</div>
-          <div class="lv-sub" id="hud-warmth">主灯塔 Lv.1 · 小镇暖度 120</div>
+          <div class="lv-sub" id="hud-warmth">主灯塔 Lv.1 · 小镇暖度 369</div>
         </div>
       </div>
       <div class="coc-builder-pill" id="hud-builders">
         <span class="b-icon">⚒</span>
-        <span id="hud-builder-text">施工中 0 / 12</span>
+        <span id="hud-builder-text">施工中 0 / 18</span>
       </div>
     </div>
 
@@ -58,12 +58,12 @@
       <button class="stats-entry-btn" id="btn-open-stats-pill">📊 每日步数统计</button>
     </div>
 
-    <!-- 左下角大按钮（仿图1“进攻！”按钮：出发送信进入20/30/60min运动模式） -->
+    <!-- 左下角大按钮（仿图1“进攻！”按钮：出发送信进入20/30/45/60min运动模式） -->
     <div class="hud-left-bottom">
       <button class="coc-big-btn btn-depart" id="btn-open-depart">
         <span class="big-emoji">📯</span>
         <span class="big-text">出发送信!</span>
-        <span class="big-sub">20/30/60分</span>
+        <span class="big-sub">20/30/45/60分</span>
       </button>
     </div>
 
@@ -185,10 +185,10 @@
           <button class="sheet-close" id="btn-close-depart">✕</button>
         </div>
 
-        <div class="cfg-section-label">选择广播剧章节</div>
+        <div class="cfg-section-label">选择广播剧章节（第一季 12 集 · 完成上一集解锁下一集）</div>
         <div class="ep-pills" id="depart-ep-list"></div>
 
-        <div class="cfg-section-label">选择运动游戏时长（卡通童话听觉旅程）</div>
+        <div class="cfg-section-label">选择运动时长（单集按时间百分比穿插播报，不说话时回归音乐）</div>
         <div class="dur-grid" id="depart-dur-grid">
           <button class="dur-card active" data-sec="1200">
             <b>20 分钟</b><span>暖冬轻跑 / 散步</span>
@@ -196,46 +196,49 @@
           <button class="dur-card" data-sec="1800">
             <b>30 分钟</b><span>标准巡游模式</span>
           </button>
+          <button class="dur-card" data-sec="2700">
+            <b>45 分钟</b><span>进阶巡邮模式</span>
+          </button>
           <button class="dur-card" data-sec="3600">
             <b>60 分钟</b><span>深度耐力远征</span>
           </button>
-          <button class="dur-card demo" data-sec="60">
-            <b>1 分钟演示</b><span>快速体验全剧情</span>
+          <button class="dur-card demo full-span" data-sec="60">
+            <b>1 分钟演示模式</b><span>快速试听单集全剧情与解锁下一集</span>
           </button>
         </div>
 
-        <div class="cfg-section-label">选择运动场景（自动启动对应步数与里程计数器）</div>
+        <div class="cfg-section-label">选择运动场景（硬件级精准计步 + 室外 GPS 里程）</div>
         <div class="env-grid" id="depart-env-grid">
           <button class="env-card active" data-env="indoor">
             <span class="env-ico">🏠</span>
             <div>
               <b>室内运动</b>
-              <span>启动室内加速度计步器（原地踏步/跑步机/室内走，无需GPS）</span>
+              <span>自动启动硬件/峰谷精准计步器（防手抖不翻倍，无需GPS）</span>
             </div>
           </button>
           <button class="env-card" data-env="outdoor">
             <span class="env-ico">🌲</span>
             <div>
               <b>室外运动</b>
-              <span>直接启动户外 GPS 里程 + 融合计步器（实时记录真实路程）</span>
+              <span>硬件精准计步 + 高精度 GPS 专司记录真实室外里程</span>
             </div>
           </button>
         </div>
 
         <label class="fairy-toggle">
           <div>
-            <b>雪怪追逐模式（小雪短波预警）</b>
-            <span>途中随机触发加速摆脱雪怪赢极光星尘；未加速由暖光信号弹安全引开，零惩罚。</span>
+            <b>雪怪追逐模式（第一季反派威胁）</b>
+            <span>15秒提速摆脱赢 +2 极光星尘；被追上由伙伴出手解围，需支付 15 暖光火种作回报。</span>
           </div>
           <input type="checkbox" id="chk-yeti" checked />
         </label>
 
         <label class="fairy-toggle">
           <div>
-            <b>开启兜底北境风雪底噪</b>
-            <span>后台已开网易云/QQ音乐建议关闭；未开外部音乐时打开。</span>
+            <b>开启兜底北境风雪底噪（听QQ/网易云请保持关闭）</b>
+            <span>默认关闭，确保无人物说话时 100% 回归你的外部音乐流畅播放。</span>
           </div>
-          <input type="checkbox" id="chk-amb" checked />
+          <input type="checkbox" id="chk-amb" />
         </label>
 
         <div class="safety-line">
@@ -318,6 +321,7 @@
     <div class="toast hidden" id="toast"></div>
   </div>
 
-  <script src="./app.js?v=20261213"></script>
+  <script src="./episodes_data.js?v=20261215m"></script>
+  <script src="./app.js?v=20261215m"></script>
 </body>
 </html>
