@@ -14,7 +14,9 @@
   const STORAGE_KEY = 'snowrunner_coc_android_v4';
   const LEGACY_STORAGE_KEY = 'snowrunner_coc_android_v3';
 
-  // ---------------- 1. 建筑、商城树木与剧集配置（40×40 暖冬盆地居中布局） ----------------
+  // ---------------- 1. 建筑（全系 1→2→3 级进化）、商城树木与剧集配置（40×40 暖冬盆地居中布局） ----------------
+  const MAX_BUILDING_LEVEL = 3;
+
   const BUILDING_DEFS = [
     {
       id: 'lh_1',
@@ -23,19 +25,24 @@
       gx: 19, gy: 19, size: 3,
       sprite: 'lighthouse_lv3.png',
       spriteUpgraded: 'lighthouse_lv4.png',
+      spriteLv3: 'lighthouse_lv5.png',
       scale: 1.32,
       scaleUpgraded: 1.44,
+      scaleLv3: 1.54,
       upgradeSec: 24 * 3600,
       costEmber: 100,
-      desc: '白松湾核心主灯塔，照亮整片霜原小镇。升级耗时 24 小时，消耗 100 暖光火种，升级后进化为双层极光水晶主灯塔！',
+      upgradeSecLv3: 48 * 3600,
+      costEmberLv3: 220,
+      desc: '白松湾核心主灯塔，照亮整片霜原小镇。2级进化为双层极光水晶主灯塔，3级满级进化为星冠极光圣灯塔！',
       warmthBase: 50,
+      warmthByLevel: [50, 100, 180],
     },
-    { id: 'lh_2', name: '白松湾小灯塔（2号灯塔）', shortName: '2号灯塔', gx: 16, gy: 16, size: 2, sprite: 'small_lighthouse.png', spriteUpgraded: 'small_lighthouse_lv2.png', scale: 0.96, scaleUpgraded: 1.06, upgradeSec: 12 * 3600, costEmber: 70, desc: '北岸指引小灯塔，升级后进化为铜顶金光灯塔。耗时 12 小时，消耗 70 暖光火种。', warmthBase: 18 },
-    { id: 'lh_3', name: '白松湾小灯塔（3号灯塔）', shortName: '3号灯塔', gx: 23, gy: 15, size: 2, sprite: 'small_lighthouse.png', spriteUpgraded: 'small_lighthouse_lv2.png', scale: 0.96, scaleUpgraded: 1.06, upgradeSec: 12 * 3600, costEmber: 70, desc: '东北冰湾小灯塔，升级后进化为铜顶金光灯塔。耗时 12 小时，消耗 70 暖光火种。', warmthBase: 18 },
-    { id: 'lh_4', name: '白松湾小灯塔（4号灯塔）', shortName: '4号灯塔', gx: 25, gy: 20, size: 2, sprite: 'small_lighthouse.png', spriteUpgraded: 'small_lighthouse_lv2.png', scale: 0.96, scaleUpgraded: 1.06, upgradeSec: 12 * 3600, costEmber: 70, desc: '东侧雪坡小灯塔，升级后进化为铜顶金光灯塔。耗时 12 小时，消耗 70 暖光火种。', warmthBase: 18 },
-    { id: 'lh_5', name: '白松湾小灯塔（5号灯塔）', shortName: '5号灯塔', gx: 22, gy: 24, size: 2, sprite: 'small_lighthouse.png', spriteUpgraded: 'small_lighthouse_lv2.png', scale: 0.96, scaleUpgraded: 1.06, upgradeSec: 12 * 3600, costEmber: 70, desc: '南岸码头小灯塔，升级后进化为铜顶金光灯塔。耗时 12 小时，消耗 70 暖光火种。', warmthBase: 18 },
-    { id: 'lh_6', name: '白松湾小灯塔（6号灯塔）', shortName: '6号灯塔', gx: 16, gy: 24, size: 2, sprite: 'small_lighthouse.png', spriteUpgraded: 'small_lighthouse_lv2.png', scale: 0.96, scaleUpgraded: 1.06, upgradeSec: 12 * 3600, costEmber: 70, desc: '西南松林小灯塔，升级后进化为铜顶金光灯塔。耗时 12 小时，消耗 70 暖光火种。', warmthBase: 18 },
-    { id: 'lh_7', name: '白松湾小灯塔（7号灯塔）', shortName: '7号灯塔', gx: 13, gy: 20, size: 2, sprite: 'small_lighthouse.png', spriteUpgraded: 'small_lighthouse_lv2.png', scale: 0.96, scaleUpgraded: 1.06, upgradeSec: 12 * 3600, costEmber: 70, desc: '西境霜原小灯塔，升级后进化为铜顶金光灯塔。耗时 12 小时，消耗 70 暖光火种。', warmthBase: 18 },
+    { id: 'lh_2', name: '白松湾小灯塔（2号灯塔）', shortName: '2号灯塔', gx: 16, gy: 16, size: 2, sprite: 'small_lighthouse.png', spriteUpgraded: 'small_lighthouse_lv2.png', spriteLv3: 'small_lighthouse_lv3.png', scale: 0.96, scaleUpgraded: 1.06, scaleLv3: 1.16, upgradeSec: 12 * 3600, costEmber: 70, upgradeSecLv3: 24 * 3600, costEmberLv3: 150, desc: '北岸指引小灯塔，2级进化为铜顶金光灯塔，3级满级进化为翡翠晶顶星标灯塔。', warmthBase: 18, warmthByLevel: [18, 36, 65] },
+    { id: 'lh_3', name: '白松湾小灯塔（3号灯塔）', shortName: '3号灯塔', gx: 23, gy: 15, size: 2, sprite: 'small_lighthouse.png', spriteUpgraded: 'small_lighthouse_lv2.png', spriteLv3: 'small_lighthouse_lv3.png', scale: 0.96, scaleUpgraded: 1.06, scaleLv3: 1.16, upgradeSec: 12 * 3600, costEmber: 70, upgradeSecLv3: 24 * 3600, costEmberLv3: 150, desc: '东北冰湾小灯塔，2级进化为铜顶金光灯塔，3级满级进化为翡翠晶顶星标灯塔。', warmthBase: 18, warmthByLevel: [18, 36, 65] },
+    { id: 'lh_4', name: '白松湾小灯塔（4号灯塔）', shortName: '4号灯塔', gx: 25, gy: 20, size: 2, sprite: 'small_lighthouse.png', spriteUpgraded: 'small_lighthouse_lv2.png', spriteLv3: 'small_lighthouse_lv3.png', scale: 0.96, scaleUpgraded: 1.06, scaleLv3: 1.16, upgradeSec: 12 * 3600, costEmber: 70, upgradeSecLv3: 24 * 3600, costEmberLv3: 150, desc: '东侧雪坡小灯塔，2级进化为铜顶金光灯塔，3级满级进化为翡翠晶顶星标灯塔。', warmthBase: 18, warmthByLevel: [18, 36, 65] },
+    { id: 'lh_5', name: '白松湾小灯塔（5号灯塔）', shortName: '5号灯塔', gx: 22, gy: 24, size: 2, sprite: 'small_lighthouse.png', spriteUpgraded: 'small_lighthouse_lv2.png', spriteLv3: 'small_lighthouse_lv3.png', scale: 0.96, scaleUpgraded: 1.06, scaleLv3: 1.16, upgradeSec: 12 * 3600, costEmber: 70, upgradeSecLv3: 24 * 3600, costEmberLv3: 150, desc: '南岸码头小灯塔，2级进化为铜顶金光灯塔，3级满级进化为翡翠晶顶星标灯塔。', warmthBase: 18, warmthByLevel: [18, 36, 65] },
+    { id: 'lh_6', name: '白松湾小灯塔（6号灯塔）', shortName: '6号灯塔', gx: 16, gy: 24, size: 2, sprite: 'small_lighthouse.png', spriteUpgraded: 'small_lighthouse_lv2.png', spriteLv3: 'small_lighthouse_lv3.png', scale: 0.96, scaleUpgraded: 1.06, scaleLv3: 1.16, upgradeSec: 12 * 3600, costEmber: 70, upgradeSecLv3: 24 * 3600, costEmberLv3: 150, desc: '西南松林小灯塔，2级进化为铜顶金光灯塔，3级满级进化为翡翠晶顶星标灯塔。', warmthBase: 18, warmthByLevel: [18, 36, 65] },
+    { id: 'lh_7', name: '白松湾小灯塔（7号灯塔）', shortName: '7号灯塔', gx: 13, gy: 20, size: 2, sprite: 'small_lighthouse.png', spriteUpgraded: 'small_lighthouse_lv2.png', spriteLv3: 'small_lighthouse_lv3.png', scale: 0.96, scaleUpgraded: 1.06, scaleLv3: 1.16, upgradeSec: 12 * 3600, costEmber: 70, upgradeSecLv3: 24 * 3600, costEmberLv3: 150, desc: '西境霜原小灯塔，2级进化为铜顶金光灯塔，3级满级进化为翡翠晶顶星标灯塔。', warmthBase: 18, warmthByLevel: [18, 36, 65] },
     {
       id: 'windmill_1',
       name: '步数风车',
@@ -43,13 +50,18 @@
       gx: 16, gy: 20, size: 2,
       sprite: 'windmill_lv2.png',
       spriteUpgraded: 'windmill_lv3.png',
+      spriteLv3: 'windmill_lv4.png',
       scale: 1.08,
       scaleUpgraded: 1.18,
+      scaleLv3: 1.28,
       upgradeSec: 12 * 3600,
       costEmber: 50,
+      upgradeSecLv3: 24 * 3600,
+      costEmberLv3: 120,
       kind: 'windmill',
-      desc: '顶部卡通里程牌实时展示累计路程，升级后进化为金翼钟楼双层大风车！耗时 12 小时，消耗 50 暖光火种。',
+      desc: '顶部卡通里程牌实时展示累计路程，2级进化为金翼钟楼大风车，3级满级进化为极光鎏金星轮大风车！',
       warmthBase: 22,
+      warmthByLevel: [22, 44, 80],
     },
     {
       id: 'post_1',
@@ -58,13 +70,18 @@
       gx: 23, gy: 18, size: 2,
       sprite: 'postoffice_lv2.png',
       spriteUpgraded: 'postoffice_lv3.png',
+      spriteLv3: 'postoffice_lv4.png',
       scale: 1.06,
       scaleUpgraded: 1.16,
+      scaleLv3: 1.26,
       upgradeSec: 12 * 3600,
       costEmber: 50,
+      upgradeSecLv3: 24 * 3600,
+      costEmberLv3: 120,
       kind: 'post',
-      desc: '发布每日送信与步行任务，升级后进化为皇家钟塔大邮局！耗时 12 小时，消耗 50 暖光火种。',
+      desc: '发布每日送信与步行任务，2级进化为皇家钟塔大邮局，3级满级进化为北境星徽总邮局！',
       warmthBase: 24,
+      warmthByLevel: [24, 48, 85],
     },
     {
       id: 'tea_1',
@@ -73,13 +90,18 @@
       gx: 19, gy: 23, size: 2,
       sprite: 'teahouse_lv2.png',
       spriteUpgraded: 'teahouse_lv3.png',
+      spriteLv3: 'teahouse_lv4.png',
       scale: 1.05,
       scaleUpgraded: 1.16,
+      scaleLv3: 1.26,
       upgradeSec: 12 * 3600,
       costEmber: 50,
+      upgradeSecLv3: 24 * 3600,
+      costEmberLv3: 120,
       kind: 'teahouse',
-      desc: '冬日热可可茶屋，升级后进化为双层彩窗壁炉雪屋！耗时 12 小时，消耗 50 暖光火种。',
+      desc: '冬日热可可茶屋，2级进化为双层彩窗壁炉雪屋，3级满级进化为极光琉璃暖冬茶阁！',
       warmthBase: 24,
+      warmthByLevel: [24, 48, 85],
     },
     {
       id: 'greenhouse_1',
@@ -88,13 +110,18 @@
       gx: 19, gy: 15, size: 2,
       sprite: 'greenhouse_lv2.png',
       spriteUpgraded: 'greenhouse_lv3.png',
+      spriteLv3: 'greenhouse_lv4.png',
       scale: 1.06,
       scaleUpgraded: 1.16,
+      scaleLv3: 1.26,
       upgradeSec: 12 * 3600,
       costEmber: 50,
+      upgradeSecLv3: 24 * 3600,
+      costEmberLv3: 120,
       kind: 'greenhouse',
-      desc: '汇聚北境极光微粒，升级后进化为皇冠水晶极光穹顶温室！耗时 12 小时，消耗 50 暖光火种。',
+      desc: '汇聚北境极光微粒，2级进化为皇冠水晶极光穹顶温室，3级满级进化为翡翠星穹秘境花殿！',
       warmthBase: 26,
+      warmthByLevel: [26, 52, 95],
     },
     {
       id: 'brazier_1',
@@ -103,30 +130,67 @@
       gx: 21, gy: 22, size: 2,
       sprite: 'brazier_lv2.png',
       spriteUpgraded: 'brazier_lv3.png',
+      spriteLv3: 'brazier_lv4.png',
       scale: 0.98,
       scaleUpgraded: 1.1,
+      scaleLv3: 1.22,
       upgradeSec: 12 * 3600,
       costEmber: 50,
+      upgradeSecLv3: 24 * 3600,
+      costEmberLv3: 120,
       kind: 'brazier',
       ratePerHour: 5,
       maxStore: 60,
-      desc: '每小时自动生成 5 个暖光火种，升级后进化为金石符文烈焰圣塔且产速提升！耗时 12 小时，消耗 50 暖光火种。',
+      rateByLevel: [5, 6, 8],
+      maxStoreByLevel: [60, 60, 90],
+      desc: '挂机自动生成暖光火种（Lv.1 5/h → Lv.2 6/h → Lv.3 满级北境圣火极光神坛 8/h、上限 90）！',
       warmthBase: 25,
+      warmthByLevel: [25, 50, 90],
     },
-    // 6 座暖冬童话居民楼（可自由拖动、可升级进化为双层阳台民居、烟囱袅袅炊烟 + 小镇暖度）
-    { id: 'house_1', name: '白松湾居民楼 · 1号松果小屋', shortName: '1号松果小屋', gx: 12, gy: 16, size: 2, sprite: 'cottage_lv1.png', spriteUpgraded: 'cottage_lv2.png', scale: 1.0, scaleUpgraded: 1.12, upgradeSec: 8 * 3600, costEmber: 40, kind: 'house', desc: '西北松林旁的温馨原木居民楼，窗内透出暖黄灯光，升级后进化为双层雕花阳台暖冬楼！耗时 8 小时，消耗 40 暖光火种。', warmthBase: 15 },
-    { id: 'house_2', name: '白松湾居民楼 · 2号雪铃民居', shortName: '2号雪铃民居', gx: 27, gy: 16, size: 2, sprite: 'cottage_lv1.png', spriteUpgraded: 'cottage_lv2.png', scale: 1.0, scaleUpgraded: 1.12, upgradeSec: 8 * 3600, costEmber: 40, kind: 'house', desc: '东北冰湾旁的居民楼，屋檐挂着清脆小雪铃，升级后进化为双层雕花阳台暖冬楼！耗时 8 小时，消耗 40 暖光火种。', warmthBase: 15 },
-    { id: 'house_3', name: '白松湾居民楼 · 3号热茶小筑', shortName: '3号热茶小筑', gx: 12, gy: 23, size: 2, sprite: 'cottage_lv1.png', spriteUpgraded: 'cottage_lv2.png', scale: 1.0, scaleUpgraded: 1.12, upgradeSec: 8 * 3600, costEmber: 40, kind: 'house', desc: '风车坡下的温暖民居，常飘出烤栗子香气，升级后进化为双层雕花阳台暖冬楼！耗时 8 小时，消耗 40 暖光火种。', warmthBase: 15 },
-    { id: 'house_4', name: '白松湾居民楼 · 4号极光木屋', shortName: '4号极光木屋', gx: 26, gy: 23, size: 2, sprite: 'cottage_lv1.png', spriteUpgraded: 'cottage_lv2.png', scale: 1.0, scaleUpgraded: 1.12, upgradeSec: 8 * 3600, costEmber: 40, kind: 'house', desc: '东坡雪道旁的居民楼，夜晚推窗就能看见翡翠极光，升级后进化为双层雕花阳台暖冬楼！耗时 8 小时，消耗 40 暖光火种。', warmthBase: 15 },
-    { id: 'house_5', name: '白松湾居民楼 · 5号海风小舍', shortName: '5号海风小舍', gx: 16, gy: 27, size: 2, sprite: 'cottage_lv1.png', spriteUpgraded: 'cottage_lv2.png', scale: 1.0, scaleUpgraded: 1.12, upgradeSec: 8 * 3600, costEmber: 40, kind: 'house', desc: '南岸海边听浪的暖冬民居，出门就是雪滩与码头，升级后进化为双层雕花阳台暖冬楼！耗时 8 小时，消耗 40 暖光火种。', warmthBase: 15 },
-    { id: 'house_6', name: '白松湾居民楼 · 6号渔灯民居', shortName: '6号渔灯民居', gx: 23, gy: 27, size: 2, sprite: 'cottage_lv1.png', spriteUpgraded: 'cottage_lv2.png', scale: 1.0, scaleUpgraded: 1.12, upgradeSec: 8 * 3600, costEmber: 40, kind: 'house', desc: '守望白松湾小码头与邮船的居民楼，烟囱常年飘着暖烟，升级后进化为双层雕花阳台暖冬楼！耗时 8 小时，消耗 40 暖光火种。', warmthBase: 15 },
+    // 6 座暖冬童话居民楼（可自由拖动、1→2→3 级进化：双层雕花阳台暖冬楼 → 三层童话尖塔暖冬洋楼）
+    { id: 'house_1', name: '白松湾居民楼 · 1号松果小屋', shortName: '1号松果小屋', gx: 12, gy: 16, size: 2, sprite: 'cottage_lv1.png', spriteUpgraded: 'cottage_lv2.png', spriteLv3: 'cottage_lv3.png', scale: 1.0, scaleUpgraded: 1.12, scaleLv3: 1.22, upgradeSec: 8 * 3600, costEmber: 40, upgradeSecLv3: 16 * 3600, costEmberLv3: 90, kind: 'house', desc: '西北松林旁的温馨原木居民楼，2级双层雕花阳台暖冬楼，3级满级三层童话尖塔暖冬洋楼！', warmthBase: 15, warmthByLevel: [15, 30, 55] },
+    { id: 'house_2', name: '白松湾居民楼 · 2号雪铃民居', shortName: '2号雪铃民居', gx: 27, gy: 16, size: 2, sprite: 'cottage_lv1.png', spriteUpgraded: 'cottage_lv2.png', spriteLv3: 'cottage_lv3.png', scale: 1.0, scaleUpgraded: 1.12, scaleLv3: 1.22, upgradeSec: 8 * 3600, costEmber: 40, upgradeSecLv3: 16 * 3600, costEmberLv3: 90, kind: 'house', desc: '东北冰湾旁的居民楼，屋檐挂着清脆小雪铃，2级双层暖冬楼，3级满级三层童话尖塔洋楼！', warmthBase: 15, warmthByLevel: [15, 30, 55] },
+    { id: 'house_3', name: '白松湾居民楼 · 3号热茶小筑', shortName: '3号热茶小筑', gx: 12, gy: 23, size: 2, sprite: 'cottage_lv1.png', spriteUpgraded: 'cottage_lv2.png', spriteLv3: 'cottage_lv3.png', scale: 1.0, scaleUpgraded: 1.12, scaleLv3: 1.22, upgradeSec: 8 * 3600, costEmber: 40, upgradeSecLv3: 16 * 3600, costEmberLv3: 90, kind: 'house', desc: '风车坡下的温暖民居，常飘出烤栗子香气，2级双层暖冬楼，3级满级三层童话尖塔洋楼！', warmthBase: 15, warmthByLevel: [15, 30, 55] },
+    { id: 'house_4', name: '白松湾居民楼 · 4号极光木屋', shortName: '4号极光木屋', gx: 26, gy: 23, size: 2, sprite: 'cottage_lv1.png', spriteUpgraded: 'cottage_lv2.png', spriteLv3: 'cottage_lv3.png', scale: 1.0, scaleUpgraded: 1.12, scaleLv3: 1.22, upgradeSec: 8 * 3600, costEmber: 40, upgradeSecLv3: 16 * 3600, costEmberLv3: 90, kind: 'house', desc: '东坡雪道旁的居民楼，夜晚推窗就能看见翡翠极光，2级双层暖冬楼，3级满级三层童话尖塔洋楼！', warmthBase: 15, warmthByLevel: [15, 30, 55] },
+    { id: 'house_5', name: '白松湾居民楼 · 5号海风小舍', shortName: '5号海风小舍', gx: 16, gy: 27, size: 2, sprite: 'cottage_lv1.png', spriteUpgraded: 'cottage_lv2.png', spriteLv3: 'cottage_lv3.png', scale: 1.0, scaleUpgraded: 1.12, scaleLv3: 1.22, upgradeSec: 8 * 3600, costEmber: 40, upgradeSecLv3: 16 * 3600, costEmberLv3: 90, kind: 'house', desc: '南岸海边听浪的暖冬民居，出门就是雪滩与码头，2级双层暖冬楼，3级满级三层童话尖塔洋楼！', warmthBase: 15, warmthByLevel: [15, 30, 55] },
+    { id: 'house_6', name: '白松湾居民楼 · 6号渔灯民居', shortName: '6号渔灯民居', gx: 23, gy: 27, size: 2, sprite: 'cottage_lv1.png', spriteUpgraded: 'cottage_lv2.png', spriteLv3: 'cottage_lv3.png', scale: 1.0, scaleUpgraded: 1.12, scaleLv3: 1.22, upgradeSec: 8 * 3600, costEmber: 40, upgradeSecLv3: 16 * 3600, costEmberLv3: 90, kind: 'house', desc: '守望白松湾小码头与邮船的居民楼，烟囱常年飘着暖烟，2级双层暖冬楼，3级满级三层童话尖塔洋楼！', warmthBase: 15, warmthByLevel: [15, 30, 55] },
   ];
 
   function getBuildingVisual(def, level) {
+    if (level >= 3 && def.spriteLv3) {
+      return { sprite: def.spriteLv3, scale: def.scaleLv3 || def.scaleUpgraded || def.scale || 1 };
+    }
     if (level >= 2 && def.spriteUpgraded) {
       return { sprite: def.spriteUpgraded, scale: def.scaleUpgraded || def.scale || 1 };
     }
     return { sprite: def.sprite, scale: def.scale || 1 };
+  }
+
+  function getBuildingUpgradeSpec(def, currentLevel) {
+    if (currentLevel >= MAX_BUILDING_LEVEL) return null;
+    if (currentLevel === 2) {
+      return {
+        nextLevel: 3,
+        sec: def.upgradeSecLv3 || def.upgradeSec * 2,
+        cost: def.costEmberLv3 || Math.round(def.costEmber * 2.2),
+      };
+    }
+    return { nextLevel: 2, sec: def.upgradeSec, cost: def.costEmber };
+  }
+
+  function getBuildingWarmth(def, level) {
+    if (Array.isArray(def.warmthByLevel) && def.warmthByLevel.length) {
+      const idx = Math.max(0, Math.min(def.warmthByLevel.length - 1, level - 1));
+      return def.warmthByLevel[idx];
+    }
+    return def.warmthBase * level;
+  }
+
+  function getBrazierSpec(def, level) {
+    const idx = Math.max(0, Math.min(2, level - 1));
+    const rate = Array.isArray(def.rateByLevel) ? def.rateByLevel[idx] : (def.ratePerHour + (level - 1));
+    const maxStore = Array.isArray(def.maxStoreByLevel) ? def.maxStoreByLevel[idx] : def.maxStore;
+    return { rate, maxStore };
   }
 
   const SHOP_TREES = [
@@ -243,7 +307,7 @@
           ? parsed.buildings[b.id]
           : {};
         const nb = Object.assign({}, def.buildings[b.id], oldB);
-        nb.level = Math.max(1, Math.floor(numOr(nb.level, 1)));
+        nb.level = Math.max(1, Math.min(MAX_BUILDING_LEVEL, Math.floor(numOr(nb.level, 1))));
         nb.gx = numOr(nb.gx, b.gx);
         nb.gy = numOr(nb.gy, b.gy);
         nb.upgradeEndAt = numOr(nb.upgradeEndAt, 0);
@@ -323,14 +387,14 @@
 
   const SPRITES = {};
   [
-    'lighthouse_lv3.png', 'lighthouse_lv4.png',
-    'small_lighthouse.png', 'small_lighthouse_lv2.png',
-    'windmill_lv2.png', 'windmill_lv3.png',
-    'postoffice_lv2.png', 'postoffice_lv3.png',
-    'teahouse_lv2.png', 'teahouse_lv3.png',
-    'greenhouse_lv2.png', 'greenhouse_lv3.png',
-    'brazier_lv2.png', 'brazier_lv3.png',
-    'cottage_lv1.png', 'cottage_lv2.png',
+    'lighthouse_lv3.png', 'lighthouse_lv4.png', 'lighthouse_lv5.png',
+    'small_lighthouse.png', 'small_lighthouse_lv2.png', 'small_lighthouse_lv3.png',
+    'windmill_lv2.png', 'windmill_lv3.png', 'windmill_lv4.png',
+    'postoffice_lv2.png', 'postoffice_lv3.png', 'postoffice_lv4.png',
+    'teahouse_lv2.png', 'teahouse_lv3.png', 'teahouse_lv4.png',
+    'greenhouse_lv2.png', 'greenhouse_lv3.png', 'greenhouse_lv4.png',
+    'brazier_lv2.png', 'brazier_lv3.png', 'brazier_lv4.png',
+    'cottage_lv1.png', 'cottage_lv2.png', 'cottage_lv3.png',
     'courier_npc.png', 'courier_body.png', 'courier_leg_l.png', 'courier_leg_r.png',
     'snowy_pine.png',
     'tree_birch.png', 'tree_berry_pine.png', 'tree_frost_sakura.png', 'tree_aurora_ancient.png',
@@ -970,12 +1034,13 @@
     updateHud();
   }
 
-  // ---------------- 8. 建筑产出、升级与2倍速加速 ----------------
+  // ---------------- 8. 建筑产出、1→2→3 级升级与 2 倍速加速 ----------------
   function getBrazierReadyEmber() {
     const def = BUILDING_DEFS.find((b) => b.id === 'brazier_1');
     const st = state.buildings.brazier_1;
+    const spec = getBrazierSpec(def, st.level);
     const elapsedHrs = Math.max(0, (Date.now() - (st.lastCollectAt || Date.now())) / 3600000);
-    return Math.min(def.maxStore, Math.floor(elapsedHrs * (def.ratePerHour + (st.level - 1))));
+    return Math.min(spec.maxStore, Math.floor(elapsedHrs * spec.rate));
   }
 
   function formatDuration(sec) {
@@ -996,10 +1061,12 @@
         st.upgradeEndAt = 0;
         st.upgradeTotalMs = 0;
         st.boosted2x = false;
-        st.level += 1;
+        st.level = Math.min(MAX_BUILDING_LEVEL, st.level + 1);
         changed = true;
         playSfx('town_upgrade');
-        showToast(`🎉 ${def.name} 升级至 Lv.${st.level}，已解锁全新进阶外观！`);
+        showToast(st.level >= MAX_BUILDING_LEVEL
+          ? `🎉 ${def.name} 已满级至 Lv.3，解锁顶级满级外观！`
+          : `🎉 ${def.name} 升级至 Lv.${st.level}，已解锁全新进阶外观！`);
       }
     }
     if (changed) {
@@ -1010,8 +1077,10 @@
   }
 
   function collectBrazier() {
+    const def = BUILDING_DEFS.find((b) => b.id === 'brazier_1');
+    const spec = getBrazierSpec(def, state.buildings.brazier_1.level);
     const ready = getBrazierReadyEmber();
-    if (ready <= 0) { showToast('火盆正在积攒暖光火种（每小时生成 5 个）'); return; }
+    if (ready <= 0) { showToast(`火盆正在积攒暖光火种（每小时生成 ${spec.rate} 个）`); return; }
     state.ember += ready;
     state.collectCount += 1;
     state.buildings.brazier_1.lastCollectAt = Date.now();
@@ -1026,16 +1095,19 @@
     const def = BUILDING_DEFS.find((b) => b.id === id);
     const st = state.buildings[id];
     if (!def || !st) return;
+    if (st.level >= MAX_BUILDING_LEVEL) { showToast(`★ ${def.shortName} 已达满级 Lv.${MAX_BUILDING_LEVEL}！`); return; }
     if (st.upgradeEndAt > Date.now()) { showToast('该建筑正在升级中，可使用极光星尘 2 倍速加速！'); return; }
-    if (state.ember < def.costEmber) { showToast(`暖光火种不足！需要 ${def.costEmber} 个。`); return; }
-    state.ember -= def.costEmber;
-    st.upgradeTotalMs = def.upgradeSec * 1000;
+    const spec = getBuildingUpgradeSpec(def, st.level);
+    if (!spec) return;
+    if (state.ember < spec.cost) { showToast(`暖光火种不足！升至 Lv.${spec.nextLevel} 需要 ${spec.cost} 个。`); return; }
+    state.ember -= spec.cost;
+    st.upgradeTotalMs = spec.sec * 1000;
     st.upgradeEndAt = Date.now() + st.upgradeTotalMs;
     st.boosted2x = false;
     state.upgradesStarted += 1;
     saveState();
     playSfx('town_upgrade');
-    showToast(`⚒ ${def.shortName} 开始升级（耗时 ${Math.round(def.upgradeSec / 3600)} 小时）`);
+    showToast(`⚒ ${def.shortName} 开始升至 Lv.${spec.nextLevel}（耗时 ${Math.round(spec.sec / 3600)} 小时）`);
     updateHud();
     renderSheet();
   }
@@ -2057,7 +2129,7 @@
     let warmth = 0; let buildingCount = 0; const now = Date.now();
     BUILDING_DEFS.forEach((b) => {
       const st = state.buildings[b.id];
-      warmth += b.warmthBase * st.level;
+      warmth += getBuildingWarmth(b, st.level);
       if (st.upgradeEndAt > now) buildingCount += 1;
     });
     state.placedTrees.forEach((t) => {
@@ -2094,21 +2166,32 @@
       if (!def || !st) return;
       const now = Date.now();
       const isUpgrading = st.upgradeEndAt > now;
-      const hrs = Math.round(def.upgradeSec / 3600);
-      $('bs-title').textContent = `${def.name}  Lv.${st.level}${st.level >= 2 ? ' ★进阶外形' : ''}`;
+      const isMax = st.level >= MAX_BUILDING_LEVEL;
+      const nextSpec = getBuildingUpgradeSpec(def, st.level);
+      const hrs = nextSpec ? Math.round(nextSpec.sec / 3600) : 0;
+      const badge = isMax ? ' ★满级外形' : (st.level >= 2 ? ' ★进阶外形' : '');
+      $('bs-title').textContent = `${def.name}  Lv.${st.level}/${MAX_BUILDING_LEVEL}${badge}`;
       $('bs-desc').textContent = def.desc;
-      let statsHtml = `<span class="stat-pill">升级耗时：${hrs} 小时</span><span class="stat-pill">升级消耗：${def.costEmber} 暖光火种</span>`;
+      let statsHtml = `<span class="stat-pill">当前暖度：${getBuildingWarmth(def, st.level)}</span>`;
+      if (isMax) {
+        statsHtml += `<span class="stat-pill">状态：已达最高 3 级满级</span>`;
+      } else if (nextSpec) {
+        statsHtml += `<span class="stat-pill">升至 Lv.${nextSpec.nextLevel}：${hrs} 小时 / ${nextSpec.cost} 火种</span>`;
+      }
       if (def.kind === 'windmill') statsHtml += `<span class="stat-pill">风车累计里程：${state.totalKm.toFixed(2)} km</span>`;
-      if (def.kind === 'brazier') statsHtml += `<span class="stat-pill">产速：${def.ratePerHour + (st.level - 1)} 火种/小时 · 待收取 ${getBrazierReadyEmber()}</span>`;
+      if (def.kind === 'brazier') {
+        const bSpec = getBrazierSpec(def, st.level);
+        statsHtml += `<span class="stat-pill">产速：${bSpec.rate} 火种/小时(上限${bSpec.maxStore}) · 待收取 ${getBrazierReadyEmber()}</span>`;
+      }
       if (isUpgrading) statsHtml += `<span class="stat-pill">剩余：${formatDuration((st.upgradeEndAt - now) / 1000)}${st.boosted2x ? '（2倍速中）' : ''}</span>`;
       $('bs-stats').innerHTML = statsHtml;
       if (isUpgrading) {
         btnBoost.classList.remove('hidden');
         btnBoost.textContent = '✦ 消耗 1 星尘 · 2倍速加速（剩余减半）';
         btnFinishTest.classList.remove('hidden');
-      } else {
+      } else if (nextSpec) {
         btnUp.classList.remove('hidden');
-        btnUp.textContent = `消耗 ${def.costEmber} 火种升级（${hrs}小时）`;
+        btnUp.textContent = `消耗 ${nextSpec.cost} 火种升至 Lv.${nextSpec.nextLevel}（${hrs}小时）`;
       }
       if (def.kind === 'brazier') { btnCollect.classList.remove('hidden'); btnCollect.textContent = `🔥 收取火种（+${getBrazierReadyEmber()}）`; }
       if (def.kind === 'post') btnPost.classList.remove('hidden');
@@ -2258,14 +2341,18 @@
       this.paused = false;
       this.stopped = false;
       this.useHardware = false;
+      this.hwSource = '';
+      this.hwReason = '';
       this.hwSteps = 0;
       this.hwLastRaw = 0;
       this.hwListener = null;
       this.simSteps = 0;
-      // 兜底峰谷状态机（覆盖轻柔散步~慢跑冲刺全区间，同时连续3步防手抖不翻倍！）
+      // 防手摇峰谷状态机（幅值上下限 1.55~9.0 m/s² + 暴力甩手熔断 >10.5 m/s² + 连续5步节奏一致性校验）
       this.algoSteps = 0;
       this.pendingStreak = 0;
+      this.streakIntervals = [];
       this.lastStreakTime = 0;
+      this.shakeLockUntil = 0;
       this.waitingValley = false;
       this.gravityMag = 9.81;
       this.lastPeak = 0;
@@ -2283,6 +2370,7 @@
       if (this.paused) {
         this.lastPos = null; // 恢复后避免跨暂停点产生 GPS 直线跳变
         this.pendingStreak = 0;
+        this.streakIntervals = [];
         this.waitingValley = false;
       }
     }
@@ -2292,11 +2380,16 @@
       this.paused = false;
       this.stopped = false;
       this.useHardware = false;
+      this.hwSource = '';
+      this.hwReason = '';
       this.hwSteps = 0;
       this.hwLastRaw = 0;
       this.simSteps = 0;
       this.algoSteps = 0;
       this.pendingStreak = 0;
+      this.streakIntervals = [];
+      this.lastStreakTime = 0;
+      this.shakeLockUntil = 0;
       this.waitingValley = false;
       this.gravityMag = 9.81;
       this.lastPeak = 0;
@@ -2336,9 +2429,16 @@
           }
           if (res && res.available) {
             this.useHardware = true;
-          } else if (this.hwListener && typeof this.hwListener.remove === 'function') {
-            try { this.hwListener.remove(); } catch (_) {}
-            this.hwListener = null;
+            this.hwSource = res.source || 'TYPE_STEP_COUNTER';
+          } else {
+            this.hwReason = (res && res.reason) || 'unavailable';
+            if (this.hwReason === 'permission_denied') {
+              showToast('未授「身体活动」权限，已切为防摇算法（可在系统权限开启硬件计步）');
+            }
+            if (this.hwListener && typeof this.hwListener.remove === 'function') {
+              try { this.hwListener.remove(); } catch (_) {}
+              this.hwListener = null;
+            }
           }
         } catch (_) {}
       }
@@ -2420,36 +2520,59 @@
       this.onUpdate(this.snapshot());
     }
 
-    // 峰谷状态机 + 连续 3 步防抖：覆盖轻柔散步(1.55 m/s²)到冲刺(205 spm)，杜绝 1 步算 2-3 步与手晃误触
+    // 防手摇峰谷状态机：1.55~9.0 m/s² 合理步行幅值窗 + >10.5 m/s² 暴力甩手熔断 + 连续5步节奏一致性校验
     _onMotion(e) {
       if (this.paused || this.stopped) return;
       const acc = e.accelerationIncludingGravity || e.acceleration;
       if (!acc) return;
       const mag = Math.sqrt((acc.x || 0) ** 2 + (acc.y || 0) ** 2 + (acc.z || 0) ** 2);
-      this.gravityMag = this.gravityMag * 0.92 + mag * 0.08;
-      const linear = mag - this.gravityMag; // 单向正波峰，不再用 Math.abs！
       const now = Date.now();
+      // 剧烈甩手/摇手机熔断保护（按真实地球重力基准 9.81 判断，先拦截再更新基线，防止剧烈晃动拉偏重力估计！）
+      if (Math.abs(mag - 9.81) > 10.5) {
+        this.shakeLockUntil = now + 1200;
+        this.pendingStreak = 0;
+        this.streakIntervals = [];
+        this.waitingValley = true;
+        return;
+      }
+      this.gravityMag = Math.max(9.2, Math.min(10.4, this.gravityMag * 0.92 + mag * 0.08));
+      const linear = mag - this.gravityMag; // 单向正波峰，不再用 Math.abs！
 
       if (this.waitingValley) {
         if (linear < 0.45) this.waitingValley = false;
         return;
       }
 
-      if (linear > 1.55 && now - this.lastPeak > 290) {
+      if (now < this.shakeLockUntil) return;
+
+      if (linear > 1.55 && linear <= 9.0 && now - this.lastPeak > 290) {
         this.waitingValley = true;
         this.lastPeak = now;
-        // 连续 3 步规律起算确认窗口（间隔 <= 1.8s）
-        if (now - this.lastStreakTime <= 1800) {
+        const gap = now - this.lastStreakTime;
+        if (this.pendingStreak > 0 && gap >= 290 && gap <= 1400) {
+          this.streakIntervals.push(gap);
+          if (this.streakIntervals.length > 4) this.streakIntervals.shift();
           this.pendingStreak += 1;
         } else {
           this.pendingStreak = 1;
+          this.streakIntervals = [];
         }
         this.lastStreakTime = now;
 
-        if (this.pendingStreak === 3) {
-          this.algoSteps += 3;
-          this.stepTimes.push(now - 900, now - 450, now);
-        } else if (this.pendingStreak > 3) {
+        if (this.pendingStreak === 5) {
+          const minG = Math.min(...this.streakIntervals);
+          const maxG = Math.max(...this.streakIntervals);
+          // 节奏一致性校验：真实连续走跑间隔稳定，忽快忽慢的乱晃直接驳回
+          if (minG > 0 && maxG / minG <= 2.15) {
+            const avgG = Math.round(this.streakIntervals.reduce((a, b) => a + b, 0) / this.streakIntervals.length);
+            this.algoSteps += 5;
+            for (let k = 4; k >= 0; k--) this.stepTimes.push(now - k * avgG);
+          } else {
+            this.pendingStreak = 1;
+            this.streakIntervals = [];
+            return;
+          }
+        } else if (this.pendingStreak > 5) {
           this.algoSteps += 1;
           this.stepTimes.push(now);
         }
@@ -2475,9 +2598,12 @@
       }
       const steps = (this.useHardware ? this.hwSteps : this.algoSteps) + this.simSteps;
       const km = this.mode === 'outdoor' && this.gpsKm > 0.01 ? this.gpsKm : steps * 0.00072;
+      const hwLabel = this.useHardware
+        ? `硬件芯片计步(${this.hwSource || 'STEP_COUNTER'})`
+        : (this.hwReason === 'permission_denied' ? '未授健身权限·防摇算法' : '防手摇峰谷计步');
       const tag = this.mode === 'outdoor'
-        ? `🌲 室外运动 · ${this.useHardware ? '硬件计步' : '峰谷计步'} + ${this.gpsStatus}`
-        : `🏠 室内运动 · ${this.useHardware ? '硬件芯片精准计步' : '峰谷防抖精准计步'}`;
+        ? `🌲 室外运动 · ${hwLabel} + ${this.gpsStatus}`
+        : `🏠 室内运动 · ${hwLabel}`;
       return { steps, spm, km, status: tag };
     }
   }
@@ -2774,7 +2900,7 @@
 
     const snap = runSession.tracker.snapshot();
     const progress = runSession.elapsedSec / Math.max(1, runSession.targetSec);
-    const completedStory = progress >= 0.6 || runSession.elapsedSec >= runSession.targetSec;
+    const completedStory = progress >= 0.8 || runSession.elapsedSec >= runSession.targetSec;
     const rawEmber = completedStory
       ? Math.max(45, Math.round((runSession.elapsedSec / 60) * 8 + snap.steps * 0.06)) + runSession.bonusEmber
       : Math.max(5, Math.round((runSession.elapsedSec / 60) * 6 + snap.steps * 0.05)) + runSession.bonusEmber;
@@ -2791,7 +2917,7 @@
     state.totalKm = Number((state.totalKm + addedKm).toFixed(2));
     if (completedStory) state.runsDone += 1;
 
-    // 仅听完本集主要剧情（进度 >= 60%）才标记完成并顺序解锁下一集，防止误触1秒跳过整季！
+    // 仅听完本集主要剧情（进度 >= 80%）才标记完成并顺序解锁下一集，防止误触跳过整季！
     const epNum = runSession.ep.num || (selectedEpIdx + 1);
     let unlockedNextMsg = '';
     if (completedStory) {
@@ -2801,7 +2927,7 @@
         unlockedNextMsg = ` · 🔓 已解锁第 ${state.unlockedEp} 集！`;
       }
     } else {
-      unlockedNextMsg = '（提前结束：步数与火种已保留，听满 60% 进度即可解锁下一集）';
+      unlockedNextMsg = '（提前结束：步数与火种已保留，听满 80% 进度即可解锁下一集）';
     }
 
     const tk = todayKey();

@@ -242,6 +242,7 @@ html, body {
 .sub-tag { font-size: 11px; color: #75583B; }
 .sub-text { font-size: 14px; line-height: 1.6; margin-top: 6px; font-weight: 600; }
 .run-btn-row { display: flex; gap: 8px; margin-bottom: 8px; }
+.run-btn-row .fairy-btn { min-width: 0; padding: 10px 6px; font-size: 12.5px; white-space: nowrap; }
 .btn-end-link { border: none; background: transparent; color: #234063; font-size: 13px; font-weight: 800; padding: 6px; cursor: pointer; }
 
 /* OLED 纯黑口袋屏 */
